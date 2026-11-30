@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حلقات تحفيظ القرآن — أستاذة مروة</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f4d3a; --green2:#14654c; --gold:#c9a227; --gold2:#e3c767;
+    --cream:#f7f3ea; --ink:#1d2b26;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',sans-serif; color:var(--ink); background:var(--cream);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(201,162,39,.07), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(15,77,58,.06), transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230f4d3a' stroke-opacity='.07'%3E%3Cpath d='M36 4l8 12 14 2-10 10 2 14-14-7-14 7 2-14-10-10 14-2z'/%3E%3Ccircle cx='36' cy='36' r='30'/%3E%3C/g%3E%3C/svg%3E");
+    min-height:100vh;
+  }
+  .font-amiri{font-family:'Amiri',serif}
+  .card{background:#fffdf8; border:1px solid rgba(201,162,39,.35); box-shadow:0 6px 24px rgba(15,77,58,.08); border-radius:1.25rem}
+  .btn-green{background:linear-gradient(135deg,var(--green),var(--green2)); color:#fff; border-radius:.9rem; font-weight:700; transition:.2s}
+  .btn-green:hover{filter:brightness(1.1); transform:translateY(-1px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#3a2f08; border-radius:.9rem; font-weight:700; transition:.2s}
+  .btn-gold:hover{filter:brightness(1.05)}
+  .btn-ghost{border:1.5px solid var(--green); color:var(--green); border-radius:.9rem; font-weight:700; transition:.2s}
+  .btn-ghost:hover{background:rgba(15,77,58,.06)}
+  .inp{background:#fff; border:1.5px solid rgba(15,77,58,.25); border-radius:.8rem; padding:.65rem .9rem; width:100%; transition:.2s}
+  .inp:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+  .divider-orn{display:flex; align-items:center; gap:.75rem; color:var(--gold)}
+  .divider-orn::before,.divider-orn::after{content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .header-band{background:linear-gradient(135deg,var(--green) 0%,#0b3d2d 100%); position:relative; overflow:hidden}
+  .header-band::after{content:""; position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.14'%3E%3Cpath d='M48 8l10 15 18 3-13 13 3 18-18-9-18 9 3-18-13-13 18-3z'/%3E%3C/g%3E%3C/svg%3E")}
+  .badge{font-size:.75rem; padding:.15rem .6rem; border-radius:999px; font-weight:700}
+  .b-green{background:rgba(15,77,58,.12); color:var(--green)}
+  .b-gold{background:rgba(201,162,39,.18); color:#7a6210}
+  .b-red{background:rgba(190,30,45,.12); color:#a1122a}
+  .tabbtn{padding:.55rem 1.1rem; border-radius:.8rem; font-weight:700; color:var(--green)}
+  .tabbtn.on{background:var(--green); color:#fff}
+  .toast{position:fixed; bottom:1.25rem; right:50%; transform:translateX(50%); z-index:60; padding:.8rem 1.4rem; border-radius:1rem; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,.18); transition:.3s}
+  .spin{width:1.2rem;height:1.2rem;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header class="header-band text-white">
+  <div class="relative max-w-3xl mx-auto px-5 py-10 text-center">
+    <div class="font-amiri text-2xl mb-2" style="color:var(--gold2)">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1 class="font-amiri text-4xl md:text-5xl font-bold">حلقات تحفيظ القرآن الكريم</h1>
+    <p class="mt-3 text-lg" style="color:#e9e2cf">مع الأستاذة مروة 🤍</p>
+    <div class="divider-orn max-w-xs mx-auto mt-5">﴾ ۝ ﴿</div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-8" id="app"></main>
+
+<footer class="text-center pb-10 text-sm" style="color:#6b7a72">
+  <div class="divider-orn max-w-xs mx-auto mb-3">﴾ ۝ ﴿</div>
+  «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»
+</footer>
+
+<script>
+/* ===== الإعدادات العامة (لا أسرار هنا — الأسرار محفوظة في الخادم فقط) ===== */
+const API_URL = "PASTE_APPS_SCRIPT_URL_HERE";
+
+/* ===== أدوات ===== */
+const $ = s => document.querySelector(s);
+const state = { pin: localStorage.getItem('mw_pin') || '', code: localStorage.getItem('mw_code') || '', student: null, teacherData: null, view: 'home' };
+
+function toast(msg, ok=true){
+  const t = document.createElement('div');
+  t.className = 'toast text-white';
+  t.style.background = ok ? 'var(--green)' : '#a1122a';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0'; setTimeout(()=>t.remove(),300)}, 3200);
+}
+function fmtDate(iso){
+  const d = new Date(iso);
+  const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const date = d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  const time = d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
+  return days[d.getDay()] + '، ' + date + ' — ' + time;
+}
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function api(params){
+  const url = API_URL + '?' + new URLSearchParams(params).toString();
+  const r = await fetch(url);
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error || 'خطأ غير متوقع');
+  return j;
+}
+
+/* ===== الواجهات ===== */
+function render(){
+  const app = $('#app');
+  if(state.view==='home') app.innerHTML = viewHome();
+  else if(state.view==='teacherLogin') app.innerHTML = viewTeacherLogin();
+  else if(state.view==='teacher') app.innerHTML = viewTeacher();
+  else if(state.view==='studentLogin') app.innerHTML = viewStudentLogin();
+  else if(state.view==='student') app.innerHTML = viewStudent();
+  bind();
+}
+
+function viewHome(){
+  return `
+  <div class="grid md:grid-cols-2 gap-5">
+    <button onclick="go('teacherLogin')" class="card p-8 text-center hover:shadow-xl transition">
+      <div class="text-5xl mb-3">📿</div>
+      <div class="font-amiri text-2xl font-bold" style="color:var(--green)">دخول المعلمة</div>
+      <p class="mt-2 text-sm" style="color:#6b7a72">إنشاء الحلقات وإضافة الطالبات وإدارة المواعيد</p>
+    </button>
+    <button onclick="go('studentLogin')" class="card p-8 text-center hover:shadow-xl transition">
+      <div class="text-5xl mb-3">🌙</div>
+      <div class="font-amiri text-2xl font-bold" style="color:var(--green)">دخول الطالبة</div>
+      <p class="mt-2 text-sm" style="color:#6b7a72">عرض مواعيدكِ وطلب تغيير الموعد</p>
+    </button>
+  </div>`;
+}
+
+function viewTeacherLogin(){
+  return `
+  <div class="card p-8 max-w-md mx-auto">
+    <h2 class="font-amiri text-2xl font-bold text-center mb-1" style="color:var(--green)">دخول المعلمة</h2>
+    <p class="text-center text-sm mb-6" style="color:#6b7a72">أدخلي الرمز السري الخاص بكِ</p>
+    <input id="pin" type="password" inputmode="numeric" class="inp text-center text-xl tracking-widest" placeholder="••••••">
+    <button id="pinBtn" class="btn-green w-full py-3 mt-4">دخول</button>
+    <button onclick="go('home')" class="btn-ghost w-full py-2.5 mt-3">رجوع</button>
+  </div>`;
+}
+
+function viewStudentLogin(){
+  return `
+  <div class="card p-8 max-w-md mx-auto">
+    <h2 class="font-amiri text-2xl font-bold text-center mb-1" style="color:var(--green)">دخول الطالبة</h2>
+    <p class="text-center text-sm mb-6" style="color:#6b7a72">أدخلي الرمز الذي أعطتكِ إياه المعلمة</p>
+    <input id="code" class="inp text-center text-xl tracking-widest" placeholder="مثال: A7K2M9">
+    <button id="codeBtn" class="btn-green w-full py-3 mt-4">عرض مواعيدي</button>
+    <button onclick="go('home')" class="btn-ghost w-full py-2.5 mt-3">رجوع</button>
+  </div>`;
+}
+
+function viewTeacher(){
+  const d = state.teacherData;
+  const tab = state.tab || 'sessions';
+  const sessions = d.sessions.slice().sort((a,b)=>new Date(a.startISO)-new Date(b.startISO));
+  const future = sessions.filter(s=>new Date(s.startISO) > new Date() && !s.cancelled);
+  const past = sessions.filter(s=>new Date(s.startISO) <= new Date() || s.cancelled);
+  let inner = '';
+  if(tab==='sessions'){
+    inner = `
+    <div class="card p-6 mb-6">
+      <h3 class="font-amiri text-xl font-bold mb-4" style="color:var(--green)">➕ إنشاء حلقة جديدة</h3>
+      <div class="grid md:grid-cols-2 gap-3">
+        <input id="s_title" class="inp" placeholder="اسم الحلقة (مثال: حلقة التسميع — جزء عمّ)">
+        <input id="s_start" type="datetime-local" class="inp">
+        <input id="s_cap" type="number" min="1" value="10" class="inp" placeholder="العدد الأقصى">
+        <input id="s_notes" class="inp" placeholder="ملاحظات (اختياري)">
+      </div>
+      <button id="createSessionBtn" class="btn-green px-6 py-2.5 mt-4">إنشاء الحلقة</button>
+    </div>
+    <h3 class="font-amiri text-xl font-bold mb-3" style="color:var(--green)">الحلقات القادمة</h3>
+    ${future.length? future.map(s=>sessionCard(s,d,true)).join('') : '<p class="text-sm mb-6" style="color:#6b7a72">لا توجد حلقات قادمة بعد.</p>'}
+    ${past.length? `<h3 class="font-amiri text-lg font-bold mt-8 mb-3" style="color:#6b7a72">حلقات سابقة / ملغاة</h3>` + past.map(s=>sessionCard(s,d,false)).join('') : ''}`;
+  } else if(tab==='students'){
+    inner = `
+    <div class="card p-6 mb-6">
+      <h3 class="font-amiri text-xl font-bold mb-4" style="color:var(--green)">➕ إضافة طالبة</h3>
+      <div class="grid md:grid-cols-2 gap-3">
+        <input id="st_name" class="inp" placeholder="اسم الطالبة">
+        <input id="st_phone" class="inp" placeholder="رقم الهاتف (اختياري)">
+      </div>
+      <button id="addStudentBtn" class="btn-green px-6 py-2.5 mt-4">إضافة وإنشاء رمز الدخول</button>
+      <p class="text-xs mt-2" style="color:#6b7a72">بعد الإضافة أعطي الطالبة رمزها لتدخل به من صفحة «دخول الطالبة».</p>
+    </div>
+    ${d.students.length? d.students.map(st=>`
+      <div class="card p-5 mb-3">
+        <div class="flex flex-wrap items-center gap-3 justify-between">
+          <div>
+            <div class="font-bold text-lg">${esc(st.name)}</div>
+            <div class="text-sm" style="color:#6b7a72">${esc(st.phone||'بدون هاتف')}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="badge b-gold">رمزها: <b class="tracking-widest">${esc(st.code)}</b></span>
+            <select class="inp" style="width:auto" data-assign="${esc(st.code)}">
+              <option value="">أضيفيها لحلقة…</option>
+              ${future.map(s=>`<option value="${esc(s.id)}">${esc(s.title)} — ${fmtDate(s.startISO)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      </div>`).join('') : '<p class="text-sm" style="color:#6b7a72">لا توجد طالبات بعد.</p>'}`;
+  } else {
+    const s = d.settings || {};
+    inner = `
+    <div class="card p-6">
+      <h3 class="font-amiri text-xl font-bold mb-1" style="color:var(--green)">⚙️ إعدادات إشعار الواتساب</h3>
+      <p class="text-sm mb-4" style="color:#6b7a72">عند تغيير أي طالبة لموعدها تصلكِ رسالة واتساب فورًا على رقمكِ.</p>
+      <label class="block text-sm font-bold mb-1">رقم الواتساب الخاص بكِ (بالصيغة الدولية)</label>
+      <input id="set_phone" class="inp mb-1" placeholder="+9715XXXXXXXX" value="${esc(s.teacherPhoneMasked? '' : '')}">
+      <p class="text-xs mb-4" style="color:#6b7a72">${s.hasPhone? 'الحالي: '+esc(s.teacherPhoneMasked) : 'لم يُضبط بعد'}</p>
+      <label class="block text-sm font-bold mb-1">مفتاح CallMeBot (apikey)</label>
+      <input id="set_key" class="inp mb-1" placeholder="يصلكِ من CallMeBot بعد التفعيل">
+      <p class="text-xs mb-4" style="color:#6b7a72">${s.hasKey? 'المفتاح محفوظ ✅' : 'لم يُضبط بعد — التفعيل: أرسلي من واتسابك رسالة «I allow callmebot to send me messages» إلى رقم البوت <b dir="ltr">+34 644 99 26 98</b> (يظهر الرقم الحالي في callmebot.com) وسيصلك المفتاح.'}</p>
+      <label class="block text-sm font-bold mb-1">تغيير الرمز السري (اختياري)</label>
+      <input id="set_pin" type="password" class="inp mb-4" placeholder="اتركيه فارغًا إن لم ترغبي بتغييره">
+      <button id="saveSettingsBtn" class="btn-green px-6 py-2.5">حفظ الإعدادات</button>
+      <div class="mt-4 text-sm" id="settingsStatus">${s.hasPhone&&s.hasKey? '<span class="badge b-green">الإشعارات مفعّلة ✅</span>' : '<span class="badge b-red">الإشعارات غير مفعّلة بعد</span>'}</div>
+    </div>`;
+  }
+  return `
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <h2 class="font-amiri text-2xl font-bold" style="color:var(--green)">لوحة المعلمة</h2>
+    <button onclick="logout()" class="btn-ghost px-4 py-1.5 text-sm">خروج</button>
+  </div>
+  <div class="flex gap-2 mb-5">
+    <button class="tabbtn ${tab==='sessions'?'on':''}" onclick="setTab('sessions')">الحلقات</button>
+    <button class="tabbtn ${tab==='students'?'on':''}" onclick="setTab('students')">الطالبات</button>
+    <button class="tabbtn ${tab==='settings'?'on':''}" onclick="setTab('settings')">الإعدادات</button>
+  </div>
+  ${inner}`;
+}
+
+function sessionCard(s,d,active){
+  const bookings = d.bookings.filter(b=>b.sessionId===s.id && b.status==='active');
+  return `
+  <div class="card p-5 mb-3 ${s.cancelled?'opacity-60':''}">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="font-bold text-lg">${esc(s.title)} ${s.cancelled?'<span class="badge b-red">ملغاة</span>':''}</div>
+        <div class="text-sm" style="color:#6b7a72">${fmtDate(s.startISO)} ${s.notes? ' — '+esc(s.notes):''}</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="badge b-green">${bookings.length} / ${s.capacity} طالبة</span>
+        ${active && !s.cancelled ? `<button class="btn-ghost px-3 py-1 text-sm" onclick="cancelSession('${esc(s.id)}')">إلغاء الحلقة</button>`:''}
+      </div>
+    </div>
+    ${bookings.length? `<div class="mt-3 pt-3 border-t border-dashed" style="border-color:rgba(201,162,39,.4)">
+      ${bookings.map(b=>{const st=d.students.find(x=>x.code===b.studentCode);return `<div class="flex items-center justify-between py-1 text-sm"><span>🌸 ${esc(st?st.name:b.studentCode)}</span><button class="text-xs underline" style="color:#a1122a" onclick="removeBooking('${esc(b.id)}')">إزالة</button></div>`}).join('')}
+    </div>`:''}
+  </div>`;
+}
+
+function viewStudent(){
+  const d = state.student;
+  const now = new Date();
+  const bookings = d.bookings.filter(b=>b.status==='active');
+  const cards = bookings.map(b=>{
+    const s = b.session; if(!s) return '';
+    const msLeft = new Date(s.startISO) - now;
+    const canChange = msLeft > 3*3600*1000 && !s.cancelled;
+    return `
+    <div class="card p-5 mb-3">
+      <div class="font-bold text-lg">${esc(s.title)} ${s.cancelled?'<span class="badge b-red">ألغتها المعلمة</span>':''}</div>
+      <div class="text-sm mb-2" style="color:#6b7a72">${fmtDate(s.startISO)}</div>
+      ${canChange
+        ? `<button class="btn-gold px-5 py-2 text-sm" onclick="startReschedule('${esc(b.id)}','${esc(s.id)}')">🗓️ طلب تغيير الموعد</button>`
+        : (s.cancelled ? '' : `<span class="badge b-red">انتهت مهلة التغيير (متاح حتى ٣ ساعات قبل الموعد)</span>`)}
+    </div>`;
+  }).join('');
+  return `
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+      <h2 class="font-amiri text-2xl font-bold" style="color:var(--green)">أهلًا ${esc(d.student.name)} 🌙</h2>
+      <p class="text-sm" style="color:#6b7a72">هذه مواعيد حلقاتكِ مع الأستاذة مروة</p>
+    </div>
+    <button onclick="logout()" class="btn-ghost px-4 py-1.5 text-sm">خروج</button>
+  </div>
+  <div id="rescheduleBox"></div>
+  ${cards || '<div class="card p-6 text-center" style="color:#6b7a72">لا توجد مواعيد بعد. ستظهر هنا فور إضافتكِ من المعلمة.</div>'}
+  <div id="rescheduleBox2"></div>`;
+}
+
+/* ===== الأحداث ===== */
+function go(v){ state.view=v; render(); window.scrollTo(0,0); }
+function setTab(t){ state.tab=t; render(); }
+function logout(){ state.pin=''; state.code=''; state.student=null; state.teacherData=null; localStorage.removeItem('mw_pin'); localStorage.removeItem('mw_code'); go('home'); }
+function busy(btn,on){ btn.disabled=on; btn.innerHTML = on? '<span class="spin"></span>' : btn.dataset.label; }
+
+function bind(){
+  if(state.view==='teacherLogin'){
+    $('#pinBtn').dataset.label='دخول';
+    $('#pinBtn').onclick = async ev=>{
+      const btn=ev.currentTarget; busy(btn,true);
+      try{
+        await api({action:'teacherLogin', pin:$('#pin').value.trim()});
+        state.pin=$('#pin').value.trim(); localStorage.setItem('mw_pin',state.pin);
+        await loadTeacher(); go('teacher');
+      }catch(e){ toast(e.message,false); busy(btn,false); }
+    };
+    $('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinBtn').click()});
+  }
+  if(state.view==='studentLogin'){
+    $('#codeBtn').dataset.label='عرض مواعيدي';
+    $('#codeBtn').onclick = async ev=>{
+      const btn=ev.currentTarget; busy(btn,true);
+      try{
+        const j = await api({action:'studentLogin', code:$('#code').value.trim().toUpperCase()});
+        state.code=$('#code').value.trim().toUpperCase(); localStorage.setItem('mw_code',state.code);
+        state.student=j; go('student');
+      }catch(e){ toast(e.message,false); busy(btn,false); }
+    };
+    $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#codeBtn').click()});
+  }
+  if(state.view==='teacher'){
+    const cb=$('#createSessionBtn');
+    if(cb){ cb.dataset.label='إنشاء الحلقة'; cb.onclick=async ev=>{
+      const btn=ev.currentTarget;
+      if(!$('#s_title').value.trim()||!$('#s_start').value){ toast('أدخلي اسم الحلقة ووقتها',false); return; }
+      busy(btn,true);
+      try{
+        await api({action:'createSession', pin:state.pin, title:$('#s_title').value.trim(),
+          startISO:new Date($('#s_start').value).toISOString(), capacity:$('#s_cap').value||10, notes:$('#s_notes').value.trim()});
+        toast('تم إنشاء الحلقة ✅'); await loadTeacher(); render();
+      }catch(e){ toast(e.message,false); busy(btn,false); }
+    };}
+    const ab=$('#addStudentBtn');
+    if(ab){ ab.dataset.label='إضافة وإنشاء رمز الدخول'; ab.onclick=async ev=>{
+      const btn=ev.currentTarget;
+      if(!$('#st_name').value.trim()){ toast('أدخلي اسم الطالبة',false); return; }
+      busy(btn,true);
+      try{
+        const j = await api({action:'addStudent', pin:state.pin, name:$('#st_name').value.trim(), phone:$('#st_phone').value.trim()});
+        toast('أُضيفت الطالبة ✅ رمزها: '+j.code); await loadTeacher(); render();
+      }catch(e){ toast(e.message,false); busy(btn,false); }
+    };}
+    document.querySelectorAll('[data-assign]').forEach(sel=>{
+      sel.onchange = async ()=>{
+        if(!sel.value) return;
+        try{
+          await api({action:'assignStudent', pin:state.pin, studentCode:sel.dataset.assign, sessionId:sel.value});
+          toast('أُضيفت للحلقة ✅'); await loadTeacher(); render();
+        }catch(e){ toast(e.message,false); sel.value=''; }
+      };
+    });
+    const sb=$('#saveSettingsBtn');
+    if(sb){ sb.dataset.label='حفظ الإعدادات'; sb.onclick=async ev=>{
+      const btn=ev.currentTarget; busy(btn,true);
+      try{
+        await api({action:'saveSettings', pin:state.pin, teacherPhone:$('#set_phone').value.trim(),
+          callmebotKey:$('#set_key').value.trim(), newPin:$('#set_pin').value.trim()});
+        if($('#set_pin').value.trim()){ state.pin=$('#set_pin').value.trim(); localStorage.setItem('mw_pin',state.pin); }
+        toast('حُفظت الإعدادات ✅'); await loadTeacher(); render();
+      }catch(e){ toast(e.message,false); busy(btn,false); }
+    };}
+  }
+}
+
+async function loadTeacher(){
+  state.teacherData = await api({action:'listTeacherData', pin:state.pin});
+}
+async function cancelSession(id){
+  if(!confirm('إلغاء هذه الحلقة؟')) return;
+  try{ await api({action:'cancelSession', pin:state.pin, sessionId:id}); toast('أُلغيت الحلقة'); await loadTeacher(); render(); }
+  catch(e){ toast(e.message,false); }
+}
+async function removeBooking(id){
+  if(!confirm('إزالة الطالبة من هذه الحلقة؟')) return;
+  try{ await api({action:'removeBooking', pin:state.pin, bookingId:id}); toast('تمت الإزالة'); await loadTeacher(); render(); }
+  catch(e){ toast(e.message,false); }
+}
+
+let rescheduleBooking=null;
+async function startReschedule(bookingId, sessionId){
+  rescheduleBooking=bookingId;
+  const box = $('#rescheduleBox');
+  box.innerHTML = '<div class="card p-5 mb-4 text-center"><span class="spin" style="border-top-color:var(--green);border-color:rgba(15,77,58,.2)"></span> جاري جلب المواعيد المتاحة…</div>';
+  window.scrollTo(0,0);
+  try{
+    const j = await api({action:'listOpenSessions', code:state.code, exceptSessionId:sessionId});
+    if(!j.sessions.length){ box.innerHTML='<div class="card p-5 mb-4 text-center" style="color:#6b7a72">لا توجد مواعيد بديلة متاحة حاليًا. تواصلي مع المعلمة.</div>'; return; }
+    box.innerHTML = `
+    <div class="card p-5 mb-4" style="border-color:var(--gold)">
+      <h3 class="font-amiri text-xl font-bold mb-3" style="color:var(--green)">اختاري الموعد الجديد</h3>
+      ${j.sessions.map(s=>`
+        <label class="flex items-center gap-3 py-2 border-b border-dashed" style="border-color:rgba(201,162,39,.3)">
+          <input type="radio" name="newslot" value="${esc(s.id)}">
+          <span class="font-bold">${esc(s.title)}</span>
+          <span class="text-sm" style="color:#6b7a72">${fmtDate(s.startISO)} — متبقٍ ${s.free} مقعد</span>
+        </label>`).join('')}
+      <div class="flex gap-3 mt-4">
+        <button class="btn-green px-6 py-2.5" onclick="confirmReschedule()">تأكيد التغيير</button>
+        <button class="btn-ghost px-5 py-2.5" onclick="render()">إلغاء</button>
+      </div>
+      <p class="text-xs mt-3" style="color:#6b7a72">سيصل إشعار فوري للأستاذة مروة بالموعد الجديد.</p>
+    </div>`;
+  }catch(e){ box.innerHTML=''; toast(e.message,false); }
+}
+async function confirmReschedule(){
+  const sel = document.querySelector('input[name="newslot"]:checked');
+  if(!sel){ toast('اختاري موعدًا أولًا',false); return; }
+  if(!confirm('تأكيد تغيير الموعد؟')) return;
+  try{
+    await api({action:'reschedule', code:state.code, bookingId:rescheduleBooking, newSessionId:sel.value});
+    toast('تم تغيير الموعد ✅ وأُرسل إشعار للمعلمة');
+    const j = await api({action:'studentLogin', code:state.code});
+    state.student=j; render();
+  }catch(e){ toast(e.message,false); }
+}
+
+/* دخول تلقائي إن وُجدت جلسة محفوظة */
+(async function init(){
+  if(state.pin){ try{ await loadTeacher(); state.view='teacher'; }catch(e){ localStorage.removeItem('mw_pin'); state.pin=''; } }
+  else if(state.code){ try{ state.student = await api({action:'studentLogin', code:state.code}); state.view='student'; }catch(e){ localStorage.removeItem('mw_code'); state.code=''; } }
+  render();
+})();
+</script>
+</body>
+</html>
